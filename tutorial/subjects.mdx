@@ -1,0 +1,66 @@
+---
+title: "Step 6: Subjects"
+description: "Mask the subject in every frame and find their keypoints."
+---
+
+Subjects separates the people you want to reconstruct from the background. It has three sub-steps along the top: **1 Masks**, **2 Keypoints** (optional) and **3 Clean masks** (optional).
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/20-subjects-start.jpg" alt="Subjects step" width="1456" height="833" />
+
+The **Models** panel shows which models are in use: BiRefNet for masks, a DETR person detector, and a SAM 2.1 selection model that follows your hints through the clip. Studio downloads them the first time.
+
+## 6.1 Masks
+
+1. On frame 0, click **Detect people automatically (frame 0)**. Studio finds the people in every camera and gives each one a numbered hint with a box.
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/20b-detect-people-tooltip.jpg" alt="Detect people help" width="915" height="382" />
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/21-subjects-detected.jpg" alt="People detected" width="1456" height="833" />
+
+2. **Check every camera for extra detections.** Here the detector also found a crew member crouched by the equipment at the back (the extra numbered chips on tiles 03–05):
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/22-subjects-extra-detections.jpg" alt="Extra detections" width="1550" height="446" />
+
+   Remove a hint with the **✕** on its chip at the top right of the tile. Leave one hint per camera, on your subject. Numbers can differ between cameras (the subject is #3 on one tile and #2 on another), and that's fine: a camera's mask is the union of all its objects.
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/23-subjects-cleaned-hints.jpg" alt="One hint per camera" width="1154" height="672" />
+
+   <Callout kind="note" collapsed="false">
+     Tile labels (00–10) are positions in the grid, not camera IDs. Hover a ✕ to see which camera it belongs to (e.g. *Remove object 2's hint on frame 0 of Camera_0005*).
+   </Callout>
+
+   You can also hint by hand. Pick an object number, choose **Object** or **Person**, and click the subject in each camera. **Alt+click** (or **Subtract**) marks something to take out of the mask, and **Eraser** removes a hint point. You can add hints on other frames too, where the subject is clearest or where tracking might drift.
+
+3. Click **Preview frame 0**, then switch the view to **Cutout** to check the result:
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/24-subjects-preview-cutout.jpg" alt="Mask preview" width="1456" height="833" />
+
+4. If the cutouts look right, click **Continue: calculate N masks**. The hints are tracked through every frame, one camera at a time. This took about 15 minutes for 4,884 masks.
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/25-subjects-calculating.jpg" alt="Calculating masks" width="874" height="500" />
+
+## 6.2 Keypoints
+
+Once the masks are done, Studio moves to **Keypoints**. A body-pose model (Sapiens 2) finds the subject's joints on a handful of frames (by default the 10 frames the camera poses are refined against). Camera poses uses them later to tighten the rig.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/26-subjects-keypoints.jpg" alt="Keypoints" width="1456" height="833" />
+
+Click **Calculate keypoints** (110 images, about 3 minutes here). The summary shows how many cameras found the subject and how confident the keypoints are.
+
+<Callout kind="note" collapsed="false">
+  **No people in the take?** Turn off **Refine against keypoints** under Camera poses, and the keypoints become optional.
+</Callout>
+
+## 6.3 Clean masks (optional), then approve
+
+**Clean the masks** uses the keypoints to tidy the masks. It's optional, and it unlocks once you approve. For this tutorial we skip it and click **Approve subjects** (top right).
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/27-subjects-ready-to-approve.jpg" alt="Ready to approve" width="1456" height="833" />
+
+<Callout kind="note" collapsed="false">
+  If anyone else is in the shot, each keypoint image is flagged **several people / 2 people**. Open **2 Keypoints** to check. Only the skeleton the masks assigned to your subject is drawn in its colour. To be sure a bystander is never used, select their keypoints (**Person** tool) and click **Exclude**.
+
+  <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/29-keypoints-review.jpg" alt="Keypoint review" width="1456" height="833" />
+
+  <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/30-keypoints-closeup.jpg" alt="Keypoint close-up" width="1550" height="443" />
+</Callout>

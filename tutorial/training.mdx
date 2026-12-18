@@ -1,0 +1,72 @@
+---
+title: "Step 8: Training"
+description: "Choose a training recipe, check the memory estimate, and train."
+---
+
+Training builds the 4D Gaussian Splat. The clip is trained in overlapping **windows** of frames that are then joined, followed by a **fine-tune** pass over the whole clip.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/34-training-recipe.jpg" alt="Training recipe" width="1456" height="833" />
+
+Key recipe settings (defaults shown):
+
+| Setting | Default | What it does |
+|---|---|---|
+| Output format | `.sogst` | Or Open4DGS (`.asog`). |
+| Frames per window | 36 | Frames trained together in each window. |
+| Window / Fine-tune iterations | 30000 / 12000 | More iterations train longer and sharper. |
+| Splat budget | 3,000,000 | Maximum number of Gaussians. |
+| SH degree | 2 | View-dependent colour detail (0–3). |
+| Fine-tune every Nth frame | 1 | Use every Nth frame in the fine-tune. |
+| Dataset downscale | 2 | Trains on images at 1/N size. |
+| Rolling shutter | From the cameras' metadata (GoPro) | |
+
+**Read the Memory estimate before you click Train.** With 444 frames at downscale 2, the fine-tune needed 112 GiB of images, which doesn't fit, and Studio warns that training would stop:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/35-training-memory-warning.jpg" alt="Memory warning" width="1456" height="833" />
+
+It suggests a fix. Here **Fine-tune every Nth frame = 5** brought the fine-tune down to 22.5 GiB while keeping the sharper downscale of 2:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/36-training-memory-ok.jpg" alt="Memory OK" width="1456" height="833" />
+
+<Callout kind="note" collapsed="false">
+  The orange note under **Train** is a reminder that the masks weren't cleaned (sub-step 6.3). Training still works.
+</Callout>
+
+Click **Train**. Before the first iteration, Studio prepares the dataset in three phases. Progress shows at the top of the page and in the step list:
+
+1. **Measuring movement**: optical flow per camera, so fast frames get extra training (about 2 minutes per camera here).
+2. **Finding the starting points**: a visual hull of the masked subject over every frame, which seeds the initial point cloud (174k points here).
+3. **Writing training pictures**: one image per camera per frame (4,884 here, about 100 a minute).
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/37-training-running.jpg" alt="Training running" width="1456" height="833" />
+
+Then it trains window by window. The **Live preview** updates every 500 iterations (set by *Preview every*), and a checkpoint is saved every 2,000 iterations.
+
+<Callout kind="info" collapsed="false">
+  **Plan for a long run.** With 444 frames, 36-frame windows and 30,000 iterations per window, this clip trains in about 13 windows plus the fine-tune: several hours on an RTX 5090. For a first try, trim Sync to a few seconds (see [Step 4](/tutorial/sync)).
+</Callout>
+
+The live preview is a real 4D viewer: drag to orbit, scroll to zoom, scrub the timeline, and switch the background between Black, Grey and White. The progress line shows the current window, iteration and training PSNR. Within the first few windows you can already judge whether the masks and camera poses are good.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/38-training-live-preview.jpg" alt="Live preview during training" width="1456" height="833" />
+
+On this run each window took about 45 minutes of wall-clock time, about 28 minutes of it spent on the 30,000 iterations (roughly 27 iterations per second on an RTX 5090). All 13 windows took about 10 hours.
+
+After the last window, Studio **stitches** the windows into one clip (5.0 million Gaussians here) and runs the **fine-tune** over the whole clip. The fine-tune took about 16 minutes.
+
+## If the fine-tune runs out of GPU memory
+
+On this run the fine-tune failed on its first iteration with:
+
+```
+CUDA out of memory (needed 142 MiB more, 170 MiB free of 31.33 GiB;
+this job held 27.89 GiB, other processes hold 2.99 GiB)
+```
+
+The **Memory estimate** only counts the training images. The fine-tune also has to hold every stitched Gaussian (5,029,257 here, more than the 3M splat budget, because each window's survivors are combined) along with their optimizer state. With images at 22.5 GiB, the rest didn't fit.
+
+To fix it, raise **Fine-tune every Nth frame** (here from 5 to **7**: 704 views, 16.2 GiB of images) and click **Resume**. Resume keeps the finished windows: it quickly re-checks the earlier stages, then goes straight to the stitch and the fine-tune. **Train again** starts over from scratch.
+
+<Callout kind="note" collapsed="false">
+  **Choosing N:** a larger N means the fine-tune sees the clip less often in time. Detail within each frame doesn't change, but the window seams and fast motion get less correction. Use the smallest N whose estimate leaves several GiB free for the model.
+</Callout>

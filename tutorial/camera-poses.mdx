@@ -1,0 +1,34 @@
+---
+title: "Step 7: Camera poses"
+description: "Solve where each camera sits, and review the reprojection error."
+---
+
+Camera poses works out where each camera sits in space. It runs in two stages. First the rig is solved from a few frames by matching image features between cameras (ALIKED + LightGlue). Then the poses are refined against the subject's keypoints.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/28-camera-poses-start.jpg" alt="Camera poses" width="1456" height="833" />
+
+<Callout kind="note" collapsed="false">
+  **Same rig, not moved?** **Reuse a rig → Choose a rig** copies the poses from an earlier capture instead of solving.
+</Callout>
+
+The defaults work for most captures:
+
+| Option | Default | Notes |
+|---|---|---|
+| Feature model | ALIKED N16 | *N16 rot* is for tilted images. |
+| Level automatically | on | Levels the rig to the floor. |
+| Solve camera intrinsics | off | Keep off when you have a real calibration. |
+| Refine against keypoints | on | Needs a person in the take. |
+| Solve frames / Keypoint refinement frames | 3 / 10 | |
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/31-camera-poses-options.jpg" alt="Camera poses options" width="1456" height="833" />
+
+Click **Calculate poses** (under 2 minutes here). The solved rig appears in a 3D viewer you can drag to orbit, with **Adjust the rig** controls for scale, rotation and position underneath:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/32-camera-poses-rig.jpg" alt="Solved rig" width="1456" height="833" />
+
+Check **Reprojection error**: for each camera, the error after the first solve and after keypoint refinement. Here the median dropped from **35.94 px to 9.47 px**, and every camera ended between 7.7 and 15.7 px. Look for any camera far above the rest. That usually means a bad pose, and it's worth solving again (try more solve frames or a different first frame) before you train.
+
+**Refine sync** (optional) uses dense matching (RoMa v2) to fine-tune the timing between cameras. It needs a moving subject. When you're happy, click **Approve all poses**.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/33-camera-poses-errors-approve.jpg" alt="Reprojection errors and approve" width="1456" height="833" />

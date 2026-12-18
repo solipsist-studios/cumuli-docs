@@ -1,0 +1,32 @@
+---
+title: "Install on Windows (WSL2)"
+description: "Run the Linux release of Cumuli Studio on Windows inside WSL2."
+---
+
+On Windows, the Linux release runs unchanged inside **WSL2** (Windows Subsystem for Linux), using your Windows NVIDIA driver. There's no native Windows build yet. This route has been tested on Windows 11 with an RTX 3070.
+
+1. **Install the NVIDIA driver on Windows**: a current Game Ready or Studio driver with CUDA 13 support. Don't install a Linux NVIDIA driver inside WSL, because the Windows driver passes the GPU through.
+2. **Install WSL2 with Ubuntu.** In an administrator PowerShell:
+
+   ```powershell
+   wsl --install -d Ubuntu-24.04
+   ```
+
+   Restart if asked, then open **Ubuntu** from the Start menu and create your Linux user.
+3. **Check the GPU from inside Ubuntu:** run `nvidia-smi`. It should list your card. If it doesn't, update the Windows driver and run `wsl --update` in PowerShell.
+4. **Give WSL enough memory.** WSL2 gets half your RAM by default, and the gsplat compile and training are memory-hungry. Create `%UserProfile%\.wslconfig`:
+
+   ```ini
+   [wsl2]
+   memory=48GB      # adjust to your machine; leave some for Windows
+   ```
+
+   Then run `wsl --shutdown` and reopen Ubuntu. If the gsplat build still runs out of memory, run the installer with fewer parallel jobs, e.g. `MAX_JOBS=2 bash install.sh`.
+5. **Follow the [Linux](/installation/linux) steps inside Ubuntu**, from `sudo apt install git ffmpeg` onwards.
+6. **Open the app in your Windows browser** at [http://localhost:8765](http://localhost:8765). WSL2 forwards localhost to Windows.
+
+**Keep captures and runs on the Linux side.** Put them under your WSL home folder (e.g. `~/captures`, `~/runs`), not on `C:\`. Paths like `/mnt/c/...` work, but they are much slower for the thousands of frames each step reads and writes. You can reach the Linux files from Windows Explorer at `\\wsl$\Ubuntu-24.04\home\<you>`.
+
+<Callout kind="note" collapsed="false">
+  **Smaller GPUs:** an 8 GB card like the 3070 runs Cumuli, but watch Training's **Memory estimate** ([Step 8](/tutorial/training)). Expect to raise **Dataset downscale**, use shorter clips, or lower the splat budget compared with the settings in this tutorial, which ran on a 32 GB card.
+</Callout>

@@ -1,0 +1,33 @@
+---
+title: "Step 3: Calibrate"
+description: "Give Cumuli each camera's lens calibration and review it."
+---
+
+Calibrate tells Cumuli each camera's lens model: focal length, optical centre and distortion.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/05-calibrate-empty.jpg" alt="Calibrate step" width="1456" height="833" />
+
+Type the folder holding your calibration into **Calibration folder** (or pick one from **Recent ▾**). The folder can hold, per camera, a finished calibration file (`Camera_<id>.pkl` or `<id>.pkl`), a checkerboard video to calculate one from, or both:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/06-calibration-folder-tooltip.jpg" alt="Calibration folder help" width="1456" height="833" />
+
+Click **Scan**. Cumuli matches a calibration to each camera and shows a review table:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/07-calibrate-scanned.jpg" alt="Calibration scanned" width="1456" height="833" />
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/08-calibrate-table.jpg" alt="Calibration table" width="1456" height="833" />
+
+Check each row before you go on:
+
+- **Use**: untick a camera to leave it out of the run.
+- **Made at / Footage**: the resolution the calibration was made at against the footage resolution. They should match. **Check** says *Matches* when they do.
+- **Model**: the lens model (here `OPENCV_FISHEYE`). *inferred* means Cumuli worked it out from the file.
+- **Reprojection error**: how far, on average, the checkerboard corners land from where the fitted lens predicts. **Under about 1 px is good.** Values a bit over 1 px (shown in amber) are usable, but they're the first thing to revisit if a camera misbehaves later.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/08b-reprojection-tooltip.jpg" alt="Reprojection error help" width="621" height="286" />
+
+<Callout kind="note" collapsed="false">
+  **No calibration?** The *No calibration? Start from the lens metadata* panel builds a starting calibration from each video's focal length and sensor width. A real checkerboard calibration gives better results.
+</Callout>
+
+Click **Use these calibrations**. The step turns green and Cumuli moves on to **Sync**.

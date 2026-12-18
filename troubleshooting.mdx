@@ -1,0 +1,16 @@
+---
+title: "Troubleshooting"
+description: "Common problems with Cumuli Studio and how to fix them."
+---
+
+| Symptom | Fix |
+|---|---|
+| Browser shows an error page at `https://…:8765` | Use `http://`. |
+| **Browse** does nothing | The folder dialog opens on the backend machine's desktop. From a remote browser, type the path or use **Recent ▾**. |
+| Can't reach `http://<machine>:8765` from another computer | The backend only listens on `127.0.0.1` by default. Start it with `--host 0.0.0.0 --token …`. For a backend in WSL2, also turn on mirrored networking and open the firewall port (see [Accessing Cumuli over the network](/installation/network-access)). |
+| *No videos found directly in …* | Point **Video folder** at the subfolder Cumuli suggests (often `movies`). |
+| Console: `No space left on device` during Sync | The drive holding the run folder is full. Free space or shorten the trim, then lock sync again. |
+| Fine-tune fails at iteration 0 with `CUDA out of memory` | The estimate leaves out the stitched Gaussians. Raise **Fine-tune every Nth frame** and click **Resume**: the finished windows are kept. |
+| Training's **Memory estimate** says *Training would stop* | Do what it suggests: raise **Fine-tune every Nth frame** or **Dataset downscale** until the estimate fits. |
+| Keypoint images flagged *several people* | Someone else is in the shot. Check **Subjects → 2 Keypoints** and **Exclude** any bystander's keypoints. |
+| Console: `cuvidCreateDecoder … CUDA_ERROR_OUT_OF_MEMORY` when Sync opens | The GPU video decoder ran out of memory and Cumuli fell back to another decoder. The previews still load, so this is safe to ignore unless frames are missing. |

@@ -1,0 +1,34 @@
+---
+title: "Accessing Cumuli over the network"
+description: "Run the backend on one machine and use Cumuli Studio from a browser on any other."
+---
+
+The backend can live on one machine (a GPU workstation, a lab server, a cloud GPU) and be used from a browser on any other computer: Windows, macOS, Linux or a tablet. Nothing needs installing on the browsing machine. This tutorial was made that way, with the backend on a separate Linux GPU machine.
+
+By default the backend listens only on `127.0.0.1`, so only a browser on the same machine can reach it. To let other machines in, bind to all interfaces. That **requires** a token:
+
+```bash
+bin/cumuli-studio serve --host 0.0.0.0 --new-token      # prints a token for this session
+# or choose your own:  --token <your-token>
+```
+
+On the other computer, open `http://<backend-machine>:8765/?token=<token>` once (the tab keeps the token), or open `http://<backend-machine>:8765` and paste the token when asked (see [Step 1](/tutorial/open-studio)).
+
+<Callout kind="note" collapsed="false">
+  Use this only on a network you trust (or over a VPN such as Tailscale): the connection is plain HTTP.
+</Callout>
+
+**Backend in WSL2?** WSL2 sits behind its own virtual network by default, so other computers can't reach it even with `--host 0.0.0.0`. On Windows 11, turn on mirrored networking in `%UserProfile%\.wslconfig`:
+
+```ini
+[wsl2]
+networkingMode=mirrored
+```
+
+Then run `wsl --shutdown`, and allow TCP port 8765 through Windows Firewall. Other machines then connect to the Windows PC's name or IP address.
+
+Things to know when the browser and backend are on different machines:
+
+- **Every path you type is on the backend machine** (`/media/...`, `/home/...`), not on the computer you're browsing from. Copy captures to the backend first.
+- **Browse** buttons open a folder dialog on the *backend's* desktop, so from a remote browser they seem to do nothing. Type or paste the path instead, or use **Recent ▾**.
+- Download results through the browser (**Results → Download**).

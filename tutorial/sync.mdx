@@ -1,0 +1,34 @@
+---
+title: "Step 4: Sync"
+description: "Line the cameras up in time from their audio, trim, and export frames."
+---
+
+Cameras never start recording at exactly the same moment. Sync works out each camera's offset against a reference camera, then exports the matching frames.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/09-sync-start.jpg" alt="Sync step" width="1456" height="833" />
+
+Every camera gets a tile. The first is marked **reference**, and the box under each tile is that camera's offset in whole frames.
+
+1. Click **Solve from audio**. Cumuli proposes offsets, then refines each one by matching sharp sounds (claps, footsteps) between cameras. After a few seconds every tile shows its offset in ms and how tightly it was refined (`refined ±0.7 ms`), plus any sub-frame remainder.
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/09b-offsets-tooltip.jpg" alt="Offsets help" width="621" height="286" />
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/10-sync-solved.jpg" alt="Sync solved" width="1485" height="812" />
+
+   Here the step reads *Offsets solved from audio, 10 of 10 cameras refined*. A camera the audio can't confirm keeps its rougher estimate. Fine-tune any camera with **−** / **+** under its tile, scrub the timeline to check, and use **Undo** / **Redo** freely.
+
+2. Check **Trim**. By default it's the widest range that **every** camera has frames for, and it follows the offsets as you change them. Here that's frames 2 to 445: 444 frames, 14.81 s. Shorter clips export, process and train faster, so for a first test consider trimming to a few seconds with **In / Set** and **Out / Set**.
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/09c-trim-tooltip.jpg" alt="Trim help" width="621" height="286" />
+
+3. Click **Lock sync and export frames**. Cumuli extracts every trimmed frame from every camera, then undistorts them with the calibration from [Step 3](/tutorial/calibrate). Progress is shown at the top of the page and in the step list.
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/14-sync-exporting-progress.jpg" alt="Exporting frames" width="874" height="500" />
+
+   <Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/15-sync-undistorting.jpg" alt="Undistorting frames" width="891" height="487" />
+
+<Callout kind="alert" collapsed="false">
+  **Disk space.** Frames are exported as full-resolution PNGs into the run folder (`production_raw/`, then `production_undistorted…/`). With 11 cameras at 5312 × 4648 and 444 frames, that's 4,884 large images per copy, easily hundreds of GB. If the drive fills up, the console fills with `No space left on device` and the export stalls. Free space or shorten the trim before you lock sync.
+</Callout>
+
+On an RTX 5090 workstation, extraction ran at about 6 images per second (about 13 minutes for 4,884 images). Undistortion then ran at about 16 frames per minute across all 11 cameras.

@@ -1,0 +1,39 @@
+---
+title: "Step 5: Color"
+description: "Even out exposure and colour across cameras."
+---
+
+The Color step evens out exposure and colour across cameras, so the splat doesn't pick up seams where one camera is warmer or brighter than its neighbours. It only becomes useful once Sync has exported frames. Before that, the tiles are empty:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/12-color-empty.jpg" alt="Color step before frames exist" width="1456" height="833" />
+
+After Sync, Color shows **Ready** with one tile per camera:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/16-color-ready.jpg" alt="Color step ready" width="1485" height="812" />
+
+Choose a correction method:
+
+| Method | Use it when |
+|---|---|
+| **None** | The cameras already match. |
+| **Adjust** | You want simple sliders: Exposure (stops), Temperature, Contrast, Saturation. |
+| **LUT** | You have a `.cube` LUT from your grading tool. |
+| **PP3** | You have a RawTherapee `.pp3` profile. |
+
+Tick **Different correction per camera** only if individual cameras need their own fix.
+
+This tutorial uses **Adjust** with Exposure **0.25**, Temperature **0.50**, Contrast **0.15** and Saturation **0.15**, the same for every camera. Keep **Show → Corrected** selected and the tiles preview the result straight away:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/17-color-adjust-set.jpg" alt="Adjust values entered" width="1485" height="812" />
+
+<Callout kind="tip" collapsed="false">
+  to give a new capture the same look as an earlier one from the same rig, open the earlier run's Color step and copy its values.
+</Callout>
+
+Toggle **Show** between **Input** and **Corrected** to compare. When you're happy, click **Apply**. Cumuli writes a corrected copy of every frame, and progress appears at the top and in the console:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/18-color-applying.jpg" alt="Applying color correction" width="891" height="487" />
+
+Correcting 444 frames × 11 cameras took about 20 minutes here. If you have to stop it, the step's **Resume** button carries on from where it stopped rather than starting over. When it's done, the step reads *Corrected 444 frames* and **Subjects** becomes Ready.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/19-color-done.jpg" alt="Color done" width="874" height="500" />

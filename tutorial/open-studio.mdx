@@ -1,0 +1,16 @@
+---
+title: "Step 1: Open Cumuli Studio"
+description: "Open the web app and sign in with the backend's token."
+---
+
+Open the backend's address in your browser, for example `http://127.0.0.1:8765` on the same machine, or `http://gpu-box:8765` for a backend elsewhere on your network.
+
+<Callout kind="note" collapsed="false">
+  Use **http://**, not https://, unless you've put TLS in front of the server. An https URL against a plain backend just shows a browser error page.
+</Callout>
+
+If the backend was started with `--token`, you'll see **Access token needed** first. Paste the token you gave to `cumuli-studio serve --token` and click **Connect**.
+
+You'll then see the **Runs** list. Every run is shown with its camera and frame count, the step it's waiting at, its quality score (LPIPS) once trained, and how long ago it was last touched. The bar along the top shows live CPU, RAM, GPU, VRAM and temperature for the backend machine. Keep an eye on it during the heavier steps.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/01-runs-list.jpg" alt="Runs list" width="1456" height="833" />

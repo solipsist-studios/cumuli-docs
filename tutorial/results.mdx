@@ -1,0 +1,27 @@
+---
+title: "Step 9: Results"
+description: "Read the scores, watch the clip, and download the splat."
+---
+
+When training finishes, **Training** shows the final scores and **Results** reads *Clip ready*:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/39-results.jpg" alt="Results" width="1456" height="833" />
+
+| | This run |
+|---|---|
+| **LPIPS** | 0.0117 (lower is better) |
+| **PSNR** | 39.03 dB (read it alongside LPIPS, never on its own) |
+| **Splats** | 1,850,759 |
+| **Output** | `final.sogst`, a streamable clip of about 51 MB |
+
+<Callout kind="note" collapsed="false">
+  These scores are only meaningful against **held-out** cameras. This dataset has none (the console says *no held-out cameras in the dataset: scoring skipped*), so treat them as a fit to the training views, not as a quality guarantee. To get a true score, keep one or two cameras out of training as test cameras.
+</Callout>
+
+From Results you can:
+
+- **Watch the clip** in the built-in 4D viewer: drag to orbit, scroll to zoom, and use the toolbar for camera modes, looping and speed. Big clips take a few seconds to stream in.
+- **Re-export**, optionally with **Remove floaters** ticked, to clean up stray splats without training again.
+- **Download** `final.sogst`. Its location on the backend is `<run folder>/training/final.sogst`.
+
+You've now gone from 11 synced camera videos to a trained 4D Gaussian Splat.

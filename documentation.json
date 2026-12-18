@@ -1,0 +1,98 @@
+{
+  "name": "Cumuli Studio",
+  "initialRoute": "introduction",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "icon": "book",
+        "groups": [
+          {
+            "group": "Getting started",
+            "expandable": false,
+            "pages": [
+              {
+                "title": "Introduction",
+                "path": "introduction",
+                "icon": "star"
+              },
+              {
+                "title": "Installation",
+                "path": "installation/overview",
+                "icon": "download"
+              },
+              {
+                "title": "Install on Linux",
+                "path": "installation/linux",
+                "icon": "terminal"
+              },
+              {
+                "title": "Install on Windows (WSL2)",
+                "path": "installation/windows-wsl2",
+                "icon": "monitor"
+              },
+              {
+                "title": "Accessing over the network",
+                "path": "installation/network-access",
+                "icon": "network"
+              }
+            ]
+          },
+          {
+            "group": "Tutorial: your first 4D splat",
+            "expandable": false,
+            "pages": [
+              {
+                "title": "Open Cumuli Studio",
+                "path": "tutorial/open-studio"
+              },
+              {
+                "title": "Create a new run",
+                "path": "tutorial/create-run"
+              },
+              {
+                "title": "Calibrate",
+                "path": "tutorial/calibrate"
+              },
+              {
+                "title": "Sync",
+                "path": "tutorial/sync"
+              },
+              {
+                "title": "Color",
+                "path": "tutorial/color"
+              },
+              {
+                "title": "Subjects",
+                "path": "tutorial/subjects"
+              },
+              {
+                "title": "Camera poses",
+                "path": "tutorial/camera-poses"
+              },
+              {
+                "title": "Training",
+                "path": "tutorial/training"
+              },
+              {
+                "title": "Results",
+                "path": "tutorial/results"
+              }
+            ]
+          },
+          {
+            "group": "Help",
+            "expandable": false,
+            "pages": [
+              {
+                "title": "Troubleshooting",
+                "path": "troubleshooting",
+                "icon": "life-buoy"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

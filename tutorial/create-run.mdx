@@ -1,0 +1,37 @@
+---
+title: "Step 2: Create a new run"
+description: "Name the run and point it at the folder of camera videos."
+---
+
+Click **New run** (top right). A panel slides in from the right.
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/02-new-run-panel.jpg" alt="New run panel" width="1456" height="833" />
+
+Fill it in:
+
+| Field | What to enter |
+|---|---|
+| **Name** | Anything you like. This tutorial uses `Tutorial_260521`. |
+| **Mode** | **Camera rig**: a folder of videos from synced cameras. (The other choice, *Single video (4DAnyone ring)*, is for a single-video source.) |
+| **Video folder** | The folder holding one video per camera, e.g. `/data/captures/260521-110055/movies` |
+| **Run folder** | Optional. Leave it empty and Cumuli creates one under the backend's runs folder. Point it at a folder that already holds Cumuli outputs to reopen that work as-is. |
+
+Hover the **?** next to any field for help:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/03-mode-tooltip.jpg" alt="Mode help" width="1456" height="833" />
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/03b-video-folder-tooltip.jpg" alt="Video folder help" width="621" height="245" />
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/03c-run-folder-tooltip.jpg" alt="Run folder help" width="621" height="245" />
+
+<Callout kind="tip" collapsed="false">
+  If your footage isn't in one tidy folder, leave **Video folder** empty and add the files one by one in Setup after the run exists.
+</Callout>
+
+Click **Create**.
+
+**If you pick the capture folder instead of the videos folder**, Cumuli tells you where the videos actually are. Here the capture keeps its videos in a `movies` subfolder:
+
+<Image src="https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/images/04-wrong-folder-hint.jpg" alt="Wrong folder hint" width="1456" height="833" />
+
+Fix the path (add `/movies`) and click **Create** again. The run opens on the **Calibrate** step, with the step list (Setup → Calibrate → Sync → Color → Subjects → Camera poses → Training → Results) down the left side.
