@@ -22,16 +22,6 @@
                 "icon": "download"
               },
               {
-                "title": "Install on Linux",
-                "path": "installation/linux",
-                "icon": "terminal"
-              },
-              {
-                "title": "Install on Windows (WSL2)",
-                "path": "installation/windows-wsl2",
-                "icon": "monitor"
-              },
-              {
                 "title": "Accessing over the network",
                 "path": "installation/network-access",
                 "icon": "network"
@@ -94,5 +84,15 @@
         ]
       }
     ]
-  }
+  },
+  "redirects": [
+    {
+      "source": "/installation/linux",
+      "destination": "/installation/overview"
+    },
+    {
+      "source": "/installation/windows-wsl2",
+      "destination": "/installation/overview"
+    }
+  ]
 }
