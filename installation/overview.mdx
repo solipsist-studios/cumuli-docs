@@ -9,7 +9,7 @@ Cumuli Studio has two parts. The **backend** runs the pipeline and needs an **NV
   <Tab title="Linux" icon="terminal">
     **Requirements**
 
-    | | |
+    | Requirement | Details |
     |---|---|
     | OS | 64-bit (x86_64) Linux |
     | GPU | NVIDIA, with a driver that supports **CUDA 13.0**: the environment pins torch 2.13 + cu130. Validated on an RTX 5090 (32 GB). Check with `nvidia-smi`. |
@@ -19,7 +19,8 @@ Cumuli Studio has two parts. The **backend** runs the pipeline and needs an **NV
     You don't need to install the CUDA toolkit yourself. If no `nvcc` is found, the installer puts a matching toolkit (and gcc/g++, if the system has none) into the conda environment. If you already have one, it must be CUDA 12 or newer **and** the same major version as torch's CUDA (13.x). Otherwise point `CUDA_HOME` at a matching toolkit.
 
     ```bash
-    sudo apt install git ffmpeg            # Debian/Ubuntu; use your distro's package manager otherwise
+    # Debian/Ubuntu (use your distro's package manager otherwise)
+    sudo apt install git ffmpeg
     # optional, for PP3 colour profiles:
     sudo apt install rawtherapee
     ```
