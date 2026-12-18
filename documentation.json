@@ -1,6 +1,10 @@
 {
   "name": "Cumuli Studio",
   "initialRoute": "introduction",
+  "favicon": {
+    "light": "https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/brand/favicon-light.png",
+    "dark": "https://raw.githubusercontent.com/solipsist-studios/cumuli-docs/main/brand/favicon-dark.png"
+  },
   "navigation": {
     "tabs": [
       {
