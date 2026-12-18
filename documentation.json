@@ -29,44 +29,51 @@
             ]
           },
           {
-            "group": "Tutorial: your first 4D splat",
-            "expandable": false,
+            "group": "Tutorial",
+            "icon": "graduation-cap",
+            "expandable": true,
             "pages": [
               {
-                "title": "Open Cumuli Studio",
-                "path": "tutorial/open-studio"
-              },
-              {
-                "title": "Create a new run",
-                "path": "tutorial/create-run"
-              },
-              {
-                "title": "Calibrate",
-                "path": "tutorial/calibrate"
-              },
-              {
-                "title": "Sync",
-                "path": "tutorial/sync"
-              },
-              {
-                "title": "Color",
-                "path": "tutorial/color"
-              },
-              {
-                "title": "Subjects",
-                "path": "tutorial/subjects"
-              },
-              {
-                "title": "Camera poses",
-                "path": "tutorial/camera-poses"
-              },
-              {
-                "title": "Training",
-                "path": "tutorial/training"
-              },
-              {
-                "title": "Results",
-                "path": "tutorial/results"
+                "group": "Your first 4D splat",
+                "icon": "clapperboard",
+                "pages": [
+                  {
+                    "title": "Open Cumuli Studio",
+                    "path": "tutorial/open-studio"
+                  },
+                  {
+                    "title": "Create a new run",
+                    "path": "tutorial/create-run"
+                  },
+                  {
+                    "title": "Calibrate",
+                    "path": "tutorial/calibrate"
+                  },
+                  {
+                    "title": "Sync",
+                    "path": "tutorial/sync"
+                  },
+                  {
+                    "title": "Color",
+                    "path": "tutorial/color"
+                  },
+                  {
+                    "title": "Subjects",
+                    "path": "tutorial/subjects"
+                  },
+                  {
+                    "title": "Camera poses",
+                    "path": "tutorial/camera-poses"
+                  },
+                  {
+                    "title": "Training",
+                    "path": "tutorial/training"
+                  },
+                  {
+                    "title": "Results",
+                    "path": "tutorial/results"
+                  }
+                ]
               }
             ]
           },
